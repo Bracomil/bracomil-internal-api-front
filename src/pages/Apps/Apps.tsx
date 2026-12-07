@@ -1,6 +1,7 @@
 import "./Apps.css"
 import AppIcon from "../../components/AppIcon"
 import { BankReturns } from "../BankReturns/BankReturns"
+import { PaymentLink } from "../PaymentLink/PaymentLink"
 
 import type { AppConfig } from "../../components/AppIcon"
 import { usePermission } from "../../hooks/usePermission";
@@ -9,7 +10,7 @@ import DeniedFolderSVG from "../../assets/folder-no-access-svgrepo-com.svg?react
 
 function Apps() {
     const { canAny, canAll } = usePermission();
-    const RegisteredApps: AppConfig[] = [BankReturns]
+    const RegisteredApps: AppConfig[] = [BankReturns, PaymentLink]
     const VisibleApps = RegisteredApps.filter(app => {
         if (app.permissionsNeeded.length === 0) return true;
 

@@ -5,6 +5,7 @@ import Login from './pages/Login/Login'; // Página de Login
 import NotFound from "./pages/NotFound"; // Página para rotas não encontradas
 import Apps from './pages/Apps/Apps';
 import { UploadPage } from './pages/BankReturns/BankReturns'
+import { PaymentLinkPage } from './pages/PaymentLink/PaymentLink'
 import { Layout } from './components/Layout';
 import { PERMISSIONS } from './types/permissions';
 import { PermissionRoute } from "./components/PermissionRoute"
@@ -36,6 +37,17 @@ export const router = createBrowserRouter([
                         ),
                         children: [
                             { path: "/apps/bank/returns", element: <UploadPage /> }
+                        ]
+                    },
+                    {
+                        element: (
+                            <PermissionRoute
+                                permissions={[PERMISSIONS.PAYMENT_LINK_CREATE]}
+                                mode='any'
+                            />
+                        ),
+                        children: [
+                            { path: "/apps/payment-link", element: <PaymentLinkPage /> }
                         ]
                     }
                 ]
